@@ -5,10 +5,29 @@
 *API 키 발급 안내*.pdf
 
 # 테스트 및 개인 결제/영수증 데이터
-tests/
 data/receipts/
 data/국내승인내역.csv
 
 # 개발 가이드 문서
 team_development_guide.md
 team_development_guide.pdf
+
+# Build output
+bin/
+out/
+
+*.sems
+test-bin/
+test-sources.txt
+
+# 추가 제외 파일 (IDE 설정, 검증 로그, 구버전 안내, 클래스 다이어그램)
+.vscode/
+verification.txt
+사용안내_20261203.txt
+class_diagram.mmd
+class_diagram.png
+
+# 테스트 파일 및 스크립트 제외
+tests/
+test.sh
+테스트.ps1

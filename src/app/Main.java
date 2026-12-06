@@ -22,6 +22,11 @@ public final class Main {
     private static final long SMALL_PAYMENT_THRESHOLD = 10000;
 
     public static void main(String[] args) {
+        // 통합본의 기본 시작 화면. CSV 경로 인자가 있으면 기존 콘솔 경로를 유지합니다.
+        if (args.length == 0) {
+            ui.MainFrame.main(args);
+            return;
+        }
         Path csvPath = Paths.get(args.length > 0 ? args[0] : "data/국내승인내역.csv");
         Path receiptDir = Paths.get(args.length > 1 ? args[1] : "data/receipts");
 

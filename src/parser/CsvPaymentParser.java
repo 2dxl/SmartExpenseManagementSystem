@@ -113,7 +113,8 @@ public final class CsvPaymentParser {
                 LocalDateTime dateTime = parseDateTime(record.fields.get(layout.dateTimeCol).trim());
                 String merchant = record.fields.get(layout.merchantCol).trim();
                 long totalAmount = parseAmount(record.fields.get(layout.amountCol).trim());
-                payments.add(new Payment(id, dateTime, merchant, totalAmount));
+                Payment payment=new Payment(id, dateTime, merchant, totalAmount);
+                payment.setApprovalNumber(id);payments.add(payment);
             } catch (RuntimeException e) {
                 throw new IOException(record.startLine + "행 파싱 오류: " + e.getMessage(), e);
             }

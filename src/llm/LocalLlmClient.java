@@ -94,7 +94,11 @@ public class LocalLlmClient implements LlmClient {
             throw new IllegalArgumentException("LLM 요청 내용(userContent)은 비어 있을 수 없습니다.");
         }
 
-        String requestBody = buildChatCompletionBody(systemPrompt, userContent);
+        return sendRequestBody(buildChatCompletionBody(systemPrompt, userContent));
+    }
+
+    /** 텍스트와 이미지 요청이 같은 인증·시간 제한·응답 처리를 사용합니다. */
+    protected String sendRequestBody(String requestBody) {
         HttpRequest.Builder builder = HttpRequest.newBuilder(endpoint)
                 .timeout(timeout)
                 .header("Content-Type", "application/json; charset=UTF-8")
@@ -149,7 +153,7 @@ public class LocalLlmClient implements LlmClient {
         return extracted;
     }
 
-    private static Map<String, String> loadDotEnv(Path envFile) {
+    protected static Map<String, String> loadDotEnv(Path envFile) {
         Map<String, String> map = new HashMap<>();
         if (envFile == null || !Files.isRegularFile(envFile)) {
             return map;
@@ -188,7 +192,7 @@ public class LocalLlmClient implements LlmClient {
         return value;
     }
 
-    private static String firstNonBlank(String... candidates) {
+    protected static String firstNonBlank(String... candidates) {
         for (String candidate : candidates) {
             if (candidate != null && !candidate.trim().isEmpty()) {
                 return candidate.trim();
@@ -274,7 +278,7 @@ public class LocalLlmClient implements LlmClient {
         return null;
     }
 
-    private static String escapeJson(String value) {
+    protected static String escapeJson(String value) {
         StringBuilder sb = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);
